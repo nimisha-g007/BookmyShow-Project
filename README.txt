@@ -174,6 +174,14 @@ python3 manage.py add_sample_data
 
 Alternatively, movies and events can be added through the Django Admin panel.
 
+To add or refresh demo cinema showtimes for the movie booking flow:
+
+```bash
+python3 manage.py add_demo_showtimes
+```
+
+Use **Book tickets** on a movie detail page to choose a showtime, select seats, review the total, and confirm a demo booking. Showtimes can also be managed through Django Admin. Demo reservations do not process payment or grant admission.
+
 ### Step 8: Create an Administrator Account (Optional)
 
 ```bash
