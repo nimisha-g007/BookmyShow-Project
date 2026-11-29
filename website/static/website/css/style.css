@@ -48,36 +48,26 @@ input {
     gap: 28px;
 }
 
+.header-inner {
+    min-height: 82px;
+    flex-wrap: nowrap;
+    gap: 22px;
+}
+
 /* Common logo styling */
 
 .brand {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", Arial, sans-serif;
-    font-size: 23px;
-    font-weight: 400;
-    letter-spacing: -1.4px;
-    line-height: 1;
-    color: #252525;
     text-decoration: none;
     white-space: nowrap;
 }
 
-/* Red tilted MY section */
-
-.logo-my {
-    display: inline-block;
-    background: #e34459;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: -1.5px;
-    padding: 3px 4px 4px;
-    margin: 0 2px;
-    transform: rotate(-12deg);
-    line-height: 1;
+.brand img {
+    display: block;
+    width: 180px;
+    height: auto;
 }
 
 .search-form {
@@ -88,7 +78,8 @@ input {
     border: 1px solid #e1e1e1;
     border-radius: 5px;
     padding: 0 14px;
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     color: #777;
 }
 
@@ -106,12 +97,51 @@ input {
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
     white-space: nowrap;
+    flex: 0 0 auto;
 }
 
 .city-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     font-size: 14px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.city-chevron {
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+}
+
+.menu-mark {
+    width: 25px;
+    height: 20px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 8px;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-mark span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: #333;
 }
 
 .welcome-user {
@@ -133,6 +163,162 @@ input {
 .primary-button:hover {
     background: #d92949;
 }
+
+/* Header city picker and account drawer */
+.header-overlay[hidden] {
+    display: none;
+}
+
+.header-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    z-index: 1200;
+    background: rgba(0, 0, 0, .58);
+}
+
+.location-overlay {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.location-dialog {
+    position: relative;
+    width: min(100%, 1050px);
+    max-height: min(88vh, 740px);
+    overflow: auto;
+    padding: 32px 36px 28px;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    box-shadow: 0 14px 48px rgba(0, 0, 0, .24);
+}
+
+.overlay-close {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #666;
+    font: 30px/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.overlay-close:hover { background: #f3f3f3; }
+
+.location-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+}
+
+.city-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    margin: 0 36px 18px 0;
+    padding: 0 15px;
+    border: 1px solid #d9d9d9;
+    border-radius: 5px;
+    color: #777;
+}
+
+.city-search-icon { font-size: 25px; }
+.city-search input { width: 100%; border: 0; outline: 0; font: inherit; color: #333; }
+
+.detect-location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 2px 22px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    font-size: 15px;
+}
+
+.detect-icon { color: #ed3454; font-size: 22px; }
+.popular-cities h2 { margin: 24px 0 22px; font-size: 17px; font-weight: 600; }
+
+.city-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.city-option {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 4px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #555;
+    font-size: 13px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.city-option.selected { border-color: #38a88e; color: #18866f; background: #f2fbf8; }
+.city-option[hidden] { display: none; }
+.city-option:focus-visible { outline: 2px solid #38a88e; outline-offset: 2px; }
+.city-art { width: 58px; height: 48px; fill: none; stroke: #555; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.selected .city-art { stroke: #18866f; }
+.view-all-cities { margin-top: 26px; color: #ed3454; font-size: 14px; text-align: center; }
+
+.drawer-overlay {
+    justify-content: flex-end;
+    z-index: 1201;
+}
+
+.site-drawer {
+    width: min(100%, 390px);
+    height: 100%;
+    overflow-y: auto;
+    background: #fff;
+    color: #333;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, .16);
+    animation: drawer-slide-in .2s ease-out;
+}
+
+@keyframes drawer-slide-in { from { transform: translateX(24px); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
+
+.drawer-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 120px;
+    padding: 25px 24px 22px;
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+}
+
+.drawer-heading p { margin: 0 0 10px; font-size: 22px; font-weight: 600; }
+.drawer-login { color: #ed3454; font-size: 15px; text-decoration: none; }
+.drawer-login span { padding-left: 5px; font-size: 20px; }
+.drawer-close { margin: -7px -7px 0 0; }
+.drawer-items { padding: 8px 0; }
+
+.drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 52px;
+    padding: 0 25px;
+    color: #333;
+    font-size: 15px;
+}
+
+.drawer-icon { display: inline-grid; place-items: center; width: 22px; color: #666; font-size: 19px; }
+.drawer-divider { height: 1px; margin: 8px 0; background: #eee; }
+.bookachange-item { color: #555; }
+body.header-overlay-open { overflow: hidden; }
 
 
 /* =========================================
@@ -914,6 +1100,20 @@ input {
     }
 }
 
+@media (max-width: 900px) {
+    .city-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .location-overlay { padding: 12px; }
+    .location-dialog { padding: 24px 16px 20px; max-height: 92vh; }
+    .city-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .city-option { font-size: 12px; }
+    .city-art { width: 50px; height: 42px; }
+    .popular-cities h2 { margin: 18px 0 12px; }
+    .site-drawer { width: min(100%, 360px); }
+}
+
 
 /* =========================================
    20. RESPONSIVE DESIGN - 850px
@@ -922,13 +1122,43 @@ input {
 @media (max-width: 850px) {
 
     .header-inner {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 12px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .top-header .brand img {
+        width: 144px;
     }
 
     .search-form {
-        order: 3;
-        flex-basis: 100%;
+        order: 0;
+        flex: 1 1 auto;
+        min-width: 70px;
+        height: 40px;
+    }
+
+    .header-actions {
+        gap: 9px;
+    }
+
+    .city-label {
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .sign-in {
+        padding: 8px 12px;
+    }
+
+    .menu-mark {
+        width: 22px;
+        margin-left: 0;
+    }
+
+    .welcome-user {
+        display: none;
     }
 
     .movie-grid,
@@ -964,24 +1194,39 @@ input {
 
     .header-inner {
         min-height: auto;
-        padding: 12px;
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        padding: 10px 12px;
     }
 
-    .top-header .brand {
-        font-size: 20px;
-    }
-
-    .top-header .logo-my {
-        font-size: 19px;
+    .top-header .brand img {
+        width: 122px;
     }
 
     .header-actions {
         margin-left: auto;
-        gap: 10px;
+        gap: 8px;
+    }
+
+    .search-form {
+        order: 3;
+        flex: 0 0 100%;
+        min-width: 0;
+        height: 40px;
     }
 
     .city-label {
         font-size: 12px;
+    }
+
+    .sign-in {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .menu-mark {
+        width: 20px;
+        height: 18px;
     }
 
     .welcome-user {
