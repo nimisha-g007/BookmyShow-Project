@@ -57,3 +57,15 @@ class Booking(models.Model):
     showtime = models.ForeignKey(Showtime, on_delete=models.PROTECT)
     total = models.PositiveIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class BookedSeat(models.Model):
+    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name="seats")
+    showtime = models.ForeignKey(Showtime, on_delete=models.PROTECT)
+    label = models.CharField(max_length=3)
+
+    class Meta:
+        ordering = ["label"]
+        constraints = [
+            models.UniqueConstraint(fields=["showtime", "label"], name="unique_booked_showtime_seat"),
+        ]
