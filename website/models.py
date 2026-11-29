@@ -33,6 +33,18 @@ class Event(models.Model):
     image_url = models.URLField(blank=True)
     description = models.TextField(blank=True)
 
+    @property
+    def image_src(self):
+        # Existing sample databases may still contain the original remote URL.
+        if self.image_url == "https://images.unsplash.com/photo-1585699324551-f6c309136d7b?w=900":
+            return static("website/images/events/comedy.svg")
+        return self.image_url
+
+    @property
+    def image_fallback(self):
+        artwork = "comedy.svg" if self.category.lower() == "comedy" else "live-event.svg"
+        return static(f"website/images/events/{artwork}")
+
     def __str__(self):
         return self.title
 

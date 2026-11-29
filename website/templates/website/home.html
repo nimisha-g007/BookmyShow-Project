@@ -192,10 +192,10 @@
         {% for event in music_events %}
         <a class="event-card" href="{% url 'event_detail' event.id %}">
             <div class="event-image">
-                {% if event.image_url %}
-                    <img src="{{ event.image_url }}" alt="{{ event.title }}" loading="lazy">
+                {% if event.image_src %}
+                    <img src="{{ event.image_src }}" onerror="this.onerror=null;this.src='{{ event.image_fallback }}'" alt="{{ event.title }}" loading="lazy">
                 {% else %}
-                    <div class="event-fallback">LIVE<br>MUSIC</div>
+                    <img src="{{ event.image_fallback }}" alt="{{ event.title }}">
                 {% endif %}
             </div>
 
