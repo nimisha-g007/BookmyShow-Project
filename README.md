@@ -33,6 +33,11 @@ The project demonstrates the implementation of Django, database management, user
 - Displays detailed information about a selected movie.
 - Shows movie title, genre, language, duration, rating, release date, and description.
 
+### Demo Movie Booking
+- Choose an upcoming cinema showtime and select available seats.
+- Review the total and confirm a reservation.
+- View a confirmation in the same browser session.
+
 ### Events Page
 - Displays available events dynamically from the database.
 - Shows event images, categories, locations, dates, and prices.
@@ -71,7 +76,7 @@ The project demonstrates the implementation of Django, database management, user
 ## 5. Project Structure
 
 ```text
-BookMyShow_Django_Complete/
+BookmyShow-Project/
 │
 ├── config/
 │   ├── __init__.py
@@ -84,7 +89,8 @@ BookMyShow_Django_Complete/
 │   ├── migrations/
 │   ├── management/
 │   │   └── commands/
-│   │       └── add_sample_data.py
+│   │       ├── add_sample_data.py
+│   │       └── add_demo_showtimes.py
 │   ├── static/
 │   │   └── website/
 │   │       └── css/
@@ -100,6 +106,9 @@ BookMyShow_Django_Complete/
 │   │       ├── about.html
 │   │       ├── login.html
 │   │       └── signup.html
+│   ├── booking.py
+│   ├── tests/
+│   ├── templatetags/
 │   ├── models.py
 │   ├── views.py
 │   ├── urls.py
@@ -222,7 +231,7 @@ Individual movie and event detail pages are opened by selecting their respective
 
 The project uses SQLite3 as its database.
 
-Two main application models are implemented:
+The application uses the following models:
 
 **Movie Model**
 - Title
@@ -244,6 +253,11 @@ Two main application models are implemented:
 - Image URL
 - Description
 
+**Showtime, Booking, and BookedSeat Models**
+- Showtime stores a movie, cinema, start time, and ticket price.
+- Booking stores the reservation reference and total.
+- BookedSeat tracks reserved seats and prevents duplicate reservations for a showtime.
+
 Django migration files are included in the `website/migrations/` folder.
 
 The existing `db.sqlite3` file is not included in the GitHub repository. Each user can create their own database by running:
@@ -261,22 +275,26 @@ python3 manage.py add_sample_data
 The project uses Django's built-in authentication tables for user registration and login.
 
 
-## 11. Security and Configuration
+Run the booking tests with `python3 manage.py test`.
 
-- Secret keys and private credentials should not be uploaded to GitHub.
+The screen recording is stored with Git LFS. Install Git LFS before cloning to download the full recording.
+
+## 9. Security and Configuration
+
+- The included settings use a development secret key and enable debug mode. Configure a secure secret key, disable debug mode, and set allowed hosts before deployment.
 - The virtual environment is excluded from version control.
 - The local SQLite database file is excluded from version control.
 - Temporary Python files and local environment files are excluded using `.gitignore`.
 - Migration files are included in the repository.
 - Each user should create their own local virtual environment and install dependencies using `requirements.txt`.
 
-## 12. Project Limitations
+## 10. Project Limitations
 
 This project includes movie and event discovery, dynamic listings, detail pages, user authentication, and demo movie reservations.
 
 Seat availability is tracked for demo showtimes. The project does not connect to real cinema inventory or process payments.
 
-## 13. GitHub Repository
+## 11. GitHub Repository
 
 **Project Repository:**
 
