@@ -14,8 +14,8 @@
     <div class="card-grid movie-grid">
         {% for movie in movies %}
         <a class="movie-card" href="{% url 'movie_detail' movie.id %}">
-            <div class="poster">{% if movie.poster_url %}
-                <img src="{{ movie.poster_url }}" alt="{{ movie.title }}">{% else %}
+            <div class="poster">{% if movie.poster_src %}
+                <img src="{{ movie.poster_src }}" alt="{{ movie.title }}">{% else %}
                 <div class="poster-fallback">
                     {{ movie.title }}
                 </div>
