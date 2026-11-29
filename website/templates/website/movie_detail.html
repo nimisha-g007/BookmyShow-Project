@@ -3,8 +3,8 @@
 {% endblock %}
 {% block content %}
 <section class="detail-layout">
-    <div class="detail-poster">{% if movie.poster_url %}
-        <img src="{{ movie.poster_url }}" alt="{{ movie.title }}">
+    <div class="detail-poster">{% if movie.poster_src %}
+        <img src="{{ movie.poster_src }}" alt="{{ movie.title }}">
         {% else %}
         <div class="poster-fallback">{{ movie.title }}</div>
         {% endif %}</div><div class="detail-copy">
@@ -14,7 +14,8 @@
             <p>Release date: {{ movie.release_date }}</p>
             <p class="detail-rating">★ {{ movie.rating }}/10</p>
             <p>{{ movie.description }}</p>
-            <a class="primary-button" href="{% url 'movies' %}">Back to Movies</a>
+            <a class="primary-button" href="{% url 'movie_showtimes' movie.pk %}">Book tickets</a>
+            <a class="movie-back-link" href="{% url 'movies' %}">Back to movies</a>
         </div>
     </section>
     {% endblock %}
