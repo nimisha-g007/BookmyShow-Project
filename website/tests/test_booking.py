@@ -51,3 +51,11 @@ class BookingFlowTests(TestCase):
         self.assertContains(response, "disabled data-booked", count=1, status_code=409)
         self.assertEqual(Booking.objects.count(), 1)
         self.assertEqual(list(BookedSeat.objects.values_list("label", flat=True)), ["A2"])
+
+    def test_invalid_seat_and_expired_show_are_rejected(self):
+        response = self.client.post(self.seats, {"step": "review", "seats": ["Z9"]})
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(Booking.objects.exists())
+        self.show.starts_at = timezone.now() - timedelta(minutes=1)
+        self.show.save(update_fields=["starts_at"])
+        self.assertRedirects(self.client.get(self.seats), self.showtimes)
