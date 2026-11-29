@@ -38,3 +38,21 @@ def showtimes(request, movie_id):
         "selected_date": selected_date,
         "cinemas": cinemas.items(),
     })
+
+
+def unavailable_seats(show):
+    return set(BookedSeat.objects.filter(showtime=show).values_list("label", flat=True))
+
+
+def seat_picker(request, show, selected=(), error="", status=200):
+    booked = unavailable_seats(show)
+    rows = [
+        (row, [
+            {"label": label, "booked": label in booked, "selected": label in selected}
+            for label in labels
+        ])
+        for row, labels in SEATS_BY_ROW.items()
+    ]
+    return render(request, "website/booking/seats.html", {
+        "show": show, "rows": rows, "limit": MAX_SEATS, "error": error,
+    }, status=status)
