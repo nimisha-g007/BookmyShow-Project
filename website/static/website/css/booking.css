@@ -1,0 +1,61 @@
+.booking-flow {
+    width: min(100% - 32px, 960px);
+    margin: clamp(28px, 5vw, 66px) auto;
+    color: #252237;
+}
+
+.booking-flow h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.booking-flow h2 { margin: 20px 0 12px; }
+.booking-meta { color: #615e70; margin: 8px 0 22px; }
+
+.booking-demo {
+    margin-bottom: 10px;
+    color: #585070;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.booking-panel {
+    padding: clamp(14px, 3vw, 28px);
+    border: 1px solid #dad6e4;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.booking-dates, .show-options, .seat-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.booking-dates { margin-bottom: 20px; }
+.cinema-list { display: grid; gap: 12px; }
+.show-options { margin-top: 12px; }
+
+.booking-dates a, .show-options a {
+    display: grid;
+    min-width: 75px;
+    padding: 8px 12px;
+    border: 1px solid #a9a0be;
+    border-radius: 9px;
+    text-align: center;
+    background: #fff;
+}
+
+.booking-dates a[aria-current], .booking-button {
+    background: #52377c;
+    color: #fff;
+}
+
+.show-options a:hover, .booking-dates a:not([aria-current]):hover {
+    background: #f1eafa;
+}
+
+.booking-dates span, .show-options span { font-size: 13px; }
+.booking-back, .movie-back-link { display: inline-block; margin-top: 18px; text-decoration: underline; }
