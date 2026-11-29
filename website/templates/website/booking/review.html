@@ -1,0 +1,23 @@
+{% extends "website/booking/base.html" %}
+{% block title %}Booking summary | CineBook{% endblock %}
+{% block booking_content %}
+<h1>Review your booking</h1>
+<section class="booking-panel booking-ticket" aria-label="Order summary">
+    <h2>{{ show.movie.title }}</h2>
+    <dl>
+        <dt>Cinema</dt><dd>{{ show.cinema }}</dd>
+        <dt>Showtime</dt><dd>{{ show.starts_at|date:"D, j M Y · g:i A" }}</dd>
+        <dt>Seats</dt><dd>{{ draft.seats|join:", " }}</dd>
+        <dt>Tickets</dt><dd>{{ draft.seats|length }} × ₹{{ draft.unit_price }}</dd>
+        <dt class="booking-total">Total</dt><dd class="booking-total">₹{{ total }}</dd>
+    </dl>
+    <p>Seats are reserved when you confirm. This demo does not collect payment or issue tickets for cinema entry.</p>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="step" value="confirm">
+        <input type="hidden" name="reference" value="{{ draft.reference }}">
+        <button class="booking-button" type="submit">Confirm demo booking</button>
+    </form>
+</section>
+<a class="booking-back" href="{% url 'booking_seats' show.pk %}">← Edit seats</a>
+{% endblock %}
