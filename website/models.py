@@ -50,3 +50,10 @@ class Showtime(models.Model):
 
     def __str__(self):
         return f"{self.movie} · {self.cinema} · {self.starts_at:%d %b %Y %H:%M}"
+
+
+class Booking(models.Model):
+    reference = models.UUIDField(primary_key=True, editable=False)
+    showtime = models.ForeignKey(Showtime, on_delete=models.PROTECT)
+    total = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
