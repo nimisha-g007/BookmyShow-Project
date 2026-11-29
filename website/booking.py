@@ -116,3 +116,11 @@ def select_seats(request, showtime_id):
     request.session.pop("booking_draft", None)
     request.session["booking_receipts"] = [*request.session.get("booking_receipts", []), reference]
     return redirect("booking_confirmation", reference=reference)
+
+
+@require_safe
+def confirmation(request, reference):
+    if str(reference) not in request.session.get("booking_receipts", []):
+        raise Http404
+    booking = get_object_or_404(Booking.objects.select_related("showtime__movie"), reference=reference)
+    return render(request, "website/booking/confirmation.html", {"booking": booking})
