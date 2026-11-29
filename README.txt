@@ -272,9 +272,9 @@ The project uses Django's built-in authentication tables for user registration a
 
 ## 12. Project Limitations
 
-This project focuses on movie and event discovery, dynamic listings, detail pages, and user authentication.
+This project includes movie and event discovery, dynamic listings, detail pages, user authentication, and demo movie reservations.
 
-It does not currently implement actual ticket payment processing, cinema seat selection, ticket inventory management, OTP verification, or a live external movie catalogue.
+Seat availability is tracked for demo showtimes. The project does not connect to real cinema inventory or process payments.
 
 ## 13. GitHub Repository
 
