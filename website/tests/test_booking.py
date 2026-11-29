@@ -39,3 +39,15 @@ class BookingFlowTests(TestCase):
         self.assertRedirects(self.client.post(self.seats, payload), receipt)
         self.assertEqual(Booking.objects.count(), 1)
         self.assertEqual(list(BookedSeat.objects.values_list("label", flat=True)), ["A1", "A2"])
+
+    def test_conflicting_confirmation_rolls_back_the_entire_reservation(self):
+        other = Client()
+        first = self.review(self.client, ["A2"])
+        second = self.review(other, ["A1", "A2"])
+
+        self.assertEqual(self.client.post(self.seats, {"step": "confirm", "reference": first}).status_code, 302)
+        response = other.post(self.seats, {"step": "confirm", "reference": second})
+        self.assertContains(response, "Some of those seats were just booked", status_code=409)
+        self.assertContains(response, "disabled data-booked", count=1, status_code=409)
+        self.assertEqual(Booking.objects.count(), 1)
+        self.assertEqual(list(BookedSeat.objects.values_list("label", flat=True)), ["A2"])
