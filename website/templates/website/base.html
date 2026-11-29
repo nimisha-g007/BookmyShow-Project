@@ -20,9 +20,9 @@
 <header class="top-header">
     <div class="header-inner">
 
-        <!-- TEXT-BASED BOOKMYSHOW LOGO -->
+        <!-- User-provided BookMyShow wordmark -->
         <a class="brand" href="{% url 'home' %}">
-            book<span class="logo-my">my</span>show
+            <img src="{% static 'website/images/bookmyshow-wordmark.png' %}" alt="BookMyShow">
         </a>
 
         <form class="search-form" action="{% url 'movies' %}" method="get">
@@ -34,7 +34,9 @@
 
         <div class="header-actions">
 
-            <span class="city-label">Delhi-NCR⌄</span>
+            <button class="city-label" type="button" data-open-location aria-haspopup="dialog" aria-expanded="false" aria-controls="location-modal">
+                Delhi-NCR<span class="city-chevron" aria-hidden="true"></span>
+            </button>
 
             {% if user.is_authenticated %}
                 <span class="welcome-user">Hi, {{ user.username }}</span>
@@ -43,9 +45,100 @@
                 <a class="sign-in" href="{% url 'login' %}">Sign in</a>
             {% endif %}
 
+            <button class="menu-mark" type="button" aria-label="Open menu" data-open-drawer aria-haspopup="dialog" aria-expanded="false" aria-controls="site-drawer">
+                <span></span><span></span><span></span>
+            </button>
+
         </div>
     </div>
 </header>
+
+<!-- LOCATION CITY PICKER -->
+<div class="header-overlay location-overlay" id="location-modal" data-overlay="location" hidden>
+    <section class="location-dialog" role="dialog" aria-modal="true" aria-labelledby="location-title" tabindex="-1">
+        <button class="overlay-close location-close" type="button" aria-label="Close city selection" data-close-overlay>×</button>
+        <form class="city-search" role="search" onsubmit="return false">
+            <span class="city-search-icon" aria-hidden="true">⌕</span>
+            <input type="search" placeholder="Search for your city" aria-label="Search for your city">
+        </form>
+        <div class="detect-location" aria-hidden="true">
+            <span class="detect-icon">◎</span>
+            <span>Detect my location</span>
+        </div>
+        <div class="popular-cities">
+            <h2 id="location-title">Popular Cities</h2>
+            <div class="city-grid" aria-label="Popular cities">
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 46V26l7-7 7 7v20M5 46h22M12 31h3m4 0h2m-9 7h3m4 0h2M31 46V14h8v32m-12 0h16M34 20h2m-2 7h2m-2 7h2M47 46V24l6-6 6 6v22M44 46h18m-12-15h2m-2 7h2"/></svg>
+                    <span>Mumbai</span>
+                </div>
+                <div class="city-option selected" aria-current="true">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M6 46h52M10 46V25l22-18 22 18v21M16 46V27h32v19M23 46V31h18v15M27 31v15m10-15v15M7 25h50M21 19v-5h22v5"/></svg>
+                    <span>Delhi-NCR</span>
+                </div>
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M7 46h50M12 46V20l20-10 20 10v26M18 46V25h28v21M25 46V31h14v15M8 20h48M28 10V5h8v5m-5 9v4m-11 7h3m18 0h3"/></svg>
+                    <span>Bengaluru</span>
+                </div>
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M6 46h52M12 46V28l8-8 8 8v18m8 0V28l8-8 8 8v18M9 28h22m-2-3 3-3 3 3m-20 8h4m7 0h4m7 0h4m7 0h4M20 20V8m24 12V8m-4 0h8m-32 0h8"/></svg>
+                    <span>Hyderabad</span>
+                </div>
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 46h48M14 46V22h36v24M20 22V11h24v11M26 11V6h12v5m-22 17h28M24 46V33h16v13m-8-13v13m-13-19h2m8 0h2m8 0h2m8 0h2"/></svg>
+                    <span>Chandigarh</span>
+                </div>
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M6 46h52M10 46V28h44v18M15 28V18h34v10M20 18V9h24v9M25 9V5h14v4M16 34h5m5 0h5m5 0h5m5 0h5m-25 12V37h12v9"/></svg>
+                    <span>Ahmedabad</span>
+                </div>
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M6 46h52M10 46V22h44v24M7 22l25-15 25 15M16 46V29h32v17M22 46V34h20v12M13 27h38m-24-9h10m-5-4v8"/></svg>
+                    <span>Pune</span>
+                </div>
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 46h48M12 46V23h40v23M18 23V12h28v11M22 12V7h20v5M19 46V31h26v15M24 31v15m16-15v15M8 23h48m-30-5h2m8 0h2"/></svg>
+                    <span>Chennai</span>
+                </div>
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M6 46h52M10 46V23h44v23M16 23V12l16-8 16 8v11M21 46V30h22v16M26 30v16m12-16v16M7 23h50m-25-19v9m-9-1h18"/></svg>
+                    <span>Kolkata</span>
+                </div>
+                <div class="city-option">
+                    <svg class="city-art" viewBox="0 0 64 52" aria-hidden="true"><path d="M5 46h54M9 46V29l7-7 7 7v17m3 0V18h12v28m4 0V29l7-7 7 7v17M7 29h18m14 0h18M29 18V9h6v9m-22 7-4-8m35 8 4-8m-19-7V5"/></svg>
+                    <span>Kochi</span>
+                </div>
+            </div>
+            <div class="view-all-cities" aria-hidden="true">View All Cities</div>
+        </div>
+    </section>
+</div>
+
+<!-- MENU DRAWER -->
+<div class="header-overlay drawer-overlay" id="site-drawer" data-overlay="drawer" hidden>
+    <aside class="site-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+        <div class="drawer-heading">
+            <div>
+                <p id="drawer-title">Hey!</p>
+                <a class="drawer-login" href="{% url 'login' %}" data-login-link>Login / Register <span aria-hidden="true">›</span></a>
+            </div>
+            <button class="overlay-close drawer-close" type="button" aria-label="Close menu" data-close-overlay>×</button>
+        </div>
+        <div class="drawer-items" aria-label="Menu">
+            <div class="drawer-item"><span class="drawer-icon" aria-hidden="true">♧</span><span>Notifications</span></div>
+            <div class="drawer-item"><span class="drawer-icon" aria-hidden="true">▤</span><span>Your Orders</span></div>
+            <div class="drawer-item"><span class="drawer-icon" aria-hidden="true">♡</span><span>Your Wishlist</span></div>
+            <div class="drawer-item"><span class="drawer-icon" aria-hidden="true">▣</span><span>Stream Library</span></div>
+            <div class="drawer-item"><span class="drawer-icon" aria-hidden="true">▱</span><span>Play Credit Card</span></div>
+            <div class="drawer-divider"></div>
+            <div class="drawer-item"><span class="drawer-icon" aria-hidden="true">?</span><span>Help &amp; Support</span></div>
+            <div class="drawer-item"><span class="drawer-icon" aria-hidden="true">⚙</span><span>Accounts &amp; Settings</span></div>
+            <div class="drawer-item"><span class="drawer-icon" aria-hidden="true">✧</span><span>Rewards</span></div>
+            <div class="drawer-divider"></div>
+            <div class="drawer-item bookachange-item"><span class="drawer-icon" aria-hidden="true">♥</span><span>BookAChange</span></div>
+        </div>
+    </aside>
+</div>
 
 
 <!-- NAVIGATION -->
@@ -89,6 +182,8 @@
 
 
 {% site_footer %}
+
+<script src="{% static 'website/js/header-overlays.js' %}" defer></script>
 
 </body>
 </html>
