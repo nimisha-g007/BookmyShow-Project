@@ -1,0 +1,17 @@
+{% extends "website/booking/base.html" %}
+{% block title %}Booking confirmed | CineBook{% endblock %}
+{% block booking_content %}
+<h1>Demo booking confirmed</h1>
+<section class="booking-panel booking-ticket" aria-label="Booking receipt">
+    <h2>{{ booking.showtime.movie.title }}</h2>
+    <dl>
+        <dt>Reference</dt><dd>{{ booking.reference }}</dd>
+        <dt>Cinema</dt><dd>{{ booking.showtime.cinema }}</dd>
+        <dt>Showtime</dt><dd>{{ booking.showtime.starts_at|date:"D, j M Y · g:i A" }}</dd>
+        <dt>Seats</dt><dd>{% for seat in booking.seats.all %}{{ seat.label }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+        <dt>Demo total</dt><dd>₹{{ booking.total }}</dd>
+    </dl>
+    <p>No payment was collected. This confirmation is for the demo.</p>
+</section>
+<a class="booking-back" href="{% url 'movies' %}">← Browse movies</a>
+{% endblock %}
