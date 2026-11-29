@@ -207,3 +207,47 @@
 .movie-shelf-track .empty-state {
     width: min(calc(100vw - 48px), 1240px);
 }
+
+.movie-shelf-arrow {
+    position: absolute;
+    z-index: 1;
+    top: min(36%, 164px);
+    width: 40px;
+    height: 40px;
+    transform: translateY(-50%);
+    border: 1px solid #ffffff70;
+    border-radius: 50%;
+    background: #292739;
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.movie-shelf-arrow:hover {
+    background: #654056;
+}
+
+.movie-shelf-prev { left: -14px; }
+.movie-shelf-next { right: -14px; }
+
+@media (max-width: 950px) {
+    .movie-shelf-track {
+        --movie-width: calc((100% - 3 * var(--movie-gap)) / 4);
+    }
+}
+
+@media (max-width: 640px) {
+    .home-recommendations,
+    .home-stream-banner {
+        width: calc(100% - 32px);
+    }
+
+    .movie-shelf-track {
+        --movie-width: calc((100% - 1.25 * var(--movie-gap)) / 2.25);
+    }
+
+    .movie-shelf-arrow { width: 34px; height: 34px; }
+    .movie-shelf-prev { left: -8px; }
+    .movie-shelf-next { right: -8px; }
+}
