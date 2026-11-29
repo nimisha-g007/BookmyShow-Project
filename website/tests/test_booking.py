@@ -1,0 +1,41 @@
+from datetime import timedelta
+
+from django.test import Client, TestCase
+from django.urls import reverse
+from django.utils import timezone
+
+from website.models import BookedSeat, Booking, Movie, Showtime
+
+
+class BookingFlowTests(TestCase):
+    def setUp(self):
+        movie = Movie.objects.create(
+            title="Jawan", genre="Action", language="Hindi", duration=169,
+            release_date=timezone.localdate(),
+        )
+        self.show = Showtime.objects.create(
+            movie=movie, cinema="CineBook Central",
+            starts_at=timezone.now() + timedelta(days=1), price=240,
+        )
+        self.showtimes = reverse("movie_showtimes", args=[movie.pk])
+        self.seats = reverse("booking_seats", args=[self.show.pk])
+
+    def review(self, client, seats):
+        response = client.post(self.seats, {"step": "review", "seats": seats})
+        self.assertContains(response, f"₹{len(seats) * self.show.price}")
+        return response.context["draft"]["reference"]
+
+    def test_confirmation_reserves_seats_and_is_private_to_session(self):
+        self.assertContains(self.client.get(self.showtimes), self.seats)
+        reference = self.review(self.client, ["A1", "A2"])
+        payload = {"step": "confirm", "reference": reference}
+
+        response = self.client.post(self.seats, payload)
+        receipt = reverse("booking_confirmation", args=[reference])
+        self.assertRedirects(response, receipt)
+        self.assertContains(self.client.get(receipt), "Demo booking confirmed")
+        self.assertEqual(Client().get(receipt).status_code, 404)
+        self.assertEqual(Booking.objects.get().total, 480)
+        self.assertRedirects(self.client.post(self.seats, payload), receipt)
+        self.assertEqual(Booking.objects.count(), 1)
+        self.assertEqual(list(BookedSeat.objects.values_list("label", flat=True)), ["A1", "A2"])
