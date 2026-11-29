@@ -156,7 +156,6 @@ input {
 }
 
 .nav-links a:hover,
-.footer-links a:hover,
 .see-all:hover {
     color: #ed3454;
 }
@@ -617,124 +616,6 @@ input {
    13. HOME PAGE PROMOTIONAL BANNER
 ========================================= */
 
-.home-banner-wrap {
-    padding: 12px 20px 0;
-}
-
-.home-banner {
-    max-width: 1240px;
-    min-height: 300px;
-    margin: auto;
-    padding: 42px 7%;
-    border-radius: 12px;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #fff;
-    background:
-        radial-gradient(circle at 78% 35%, #8d4055 0, transparent 29%),
-        linear-gradient(110deg, #08090d 0%, #251421 55%, #5b2036 100%);
-}
-
-.banner-copy {
-    position: relative;
-    z-index: 2;
-    max-width: 560px;
-}
-
-.banner-kicker {
-    color: #ffb9c5;
-    letter-spacing: 3px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.banner-copy h1 {
-    font-size: clamp(34px, 4.5vw, 55px);
-    line-height: 1.08;
-    margin: 14px 0;
-}
-
-.banner-copy p {
-    color: #eadde1;
-    font-size: 16px;
-}
-
-.banner-actions {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    margin-top: 25px;
-}
-
-.banner-button {
-    background: #ed3454;
-    color: #fff;
-    padding: 11px 20px;
-    border-radius: 5px;
-    font-weight: 700;
-}
-
-.banner-link {
-    color: #fff;
-    font-size: 14px;
-}
-
-.banner-visual {
-    width: 330px;
-    height: 220px;
-    position: relative;
-    flex-shrink: 0;
-}
-
-.banner-ticket {
-    position: absolute;
-    width: 150px;
-    height: 190px;
-    border-radius: 12px;
-    padding: 18px 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 18px 35px #0008;
-}
-
-.banner-ticket span {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-}
-
-.banner-ticket strong {
-    font-size: 23px;
-    line-height: 1.05;
-}
-
-.ticket-one {
-    background: linear-gradient(145deg, #f6c66c, #d85b50);
-    color: #28151b;
-    left: 20px;
-    top: 18px;
-    transform: rotate(-9deg);
-}
-
-.ticket-two {
-    background: linear-gradient(145deg, #f4e9e8, #b7a1b5);
-    color: #29202d;
-    right: 18px;
-    top: 5px;
-    transform: rotate(9deg);
-}
-
-.banner-spark {
-    position: absolute;
-    right: 0;
-    top: -5px;
-    font-size: 45px;
-    color: #fff;
-}
-
 .home-section {
     margin-top: 38px;
     margin-bottom: 48px;
@@ -1011,155 +892,6 @@ input {
 
 
 /* =========================================
-   18. FOOTER
-========================================= */
-
-.footer {
-    background: #172b55;
-    color: #d5dced;
-    margin-top: 45px;
-    padding: 30px 20px 15px;
-}
-
-.footer-inner {
-    max-width: 850px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 19px;
-}
-
-.footer-intro {
-    text-align: center;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-/* Footer logo: same size and style as header */
-
-.footer-brand {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", Arial, sans-serif;
-    font-size: 23px;
-    font-weight: 400;
-    letter-spacing: -1.4px;
-    line-height: 1;
-    color: #ffffff !important;
-    background: transparent !important;
-    padding: 0 !important;
-    border: none;
-    border-radius: 0 !important;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.footer-brand .logo-my {
-    background: #e34459 !important;
-    color: #ffffff !important;
-    font-family: Arial, sans-serif;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: -1.5px;
-    padding: 3px 4px 4px;
-    margin: 0 2px;
-    transform: rotate(-12deg);
-    line-height: 1;
-}
-
-.footer-intro p {
-    font-size: 11px;
-    color: #b9c5dc;
-    margin-top: 8px;
-}
-
-/* Footer categories */
-
-.footer-section {
-    text-align: left;
-}
-
-.footer-section h4 {
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 7px;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px 9px;
-    line-height: 1.5;
-}
-
-.footer-links a {
-    color: #aebbd2;
-    font-size: 10px;
-    text-decoration: none;
-}
-
-.footer-links a:not(:last-child)::after {
-    content: " |";
-    color: #7183a4;
-    margin-left: 8px;
-}
-
-.footer-links a:hover {
-    color: #ffffff;
-}
-
-/* Footer bottom */
-
-.footer-bottom {
-    max-width: 1100px;
-    margin: 22px auto 0;
-    text-align: center;
-}
-
-.footer-logo-line {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    margin-bottom: 15px;
-}
-
-.bottom-brand {
-    margin: 15px auto;
-}
-
-/* Social media icons */
-
-.social-links {
-    display: flex;
-    justify-content: center;
-    gap: 9px;
-    margin: 12px 0;
-}
-
-.social-links span {
-    width: 23px;
-    height: 23px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #30466e;
-    color: white;
-    border-radius: 50%;
-    font-size: 12px;
-}
-
-/* Copyright */
-
-.copyright {
-    text-align: center;
-    color: #8f9db7;
-    font-size: 9px;
-    margin-top: 12px;
-}
-
-
-/* =========================================
    19. TABLET RESPONSIVE DESIGN
 ========================================= */
 
@@ -1220,13 +952,6 @@ input {
     .detail-poster {
         height: 330px;
     }
-
-    .banner-visual {
-        transform: scale(0.8);
-        transform-origin: right center;
-        margin-left: -35px;
-    }
-}
 
 
 /* =========================================
@@ -1365,26 +1090,6 @@ input {
         grid-template-columns: 1fr;
     }
 
-    /* Home banner */
-
-    .home-banner {
-        min-height: 280px;
-        padding: 30px 24px;
-    }
-
-    .banner-visual {
-        display: none;
-    }
-
-    .banner-copy h1 {
-        font-size: 36px;
-    }
-
-    .banner-actions {
-        gap: 14px;
-        flex-wrap: wrap;
-    }
-
     /* Stream banner */
 
     .stream-banner {
@@ -1429,27 +1134,5 @@ input {
 
     .music-event-grid .event-image {
         height: 220px;
-    }
-
-    /* Footer */
-
-    .footer {
-        padding: 25px 16px 12px;
-    }
-
-    .footer-inner {
-        gap: 16px;
-    }
-
-    .footer-links {
-        gap: 5px 7px;
-    }
-
-    .footer-brand {
-        font-size: 20px;
-    }
-
-    .footer-brand .logo-my {
-        font-size: 19px;
     }
 }
