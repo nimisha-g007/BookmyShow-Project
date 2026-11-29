@@ -1,0 +1,85 @@
+.featured-carousel {
+    --slide-gap: clamp(8px, 1.2vw, 18px);
+    position: relative;
+    overflow: hidden;
+    padding: 16px 0;
+    background: #e8ebf2;
+}
+
+.featured-stage {
+    position: relative;
+    width: min(84%, 1240px);
+    margin-inline: auto;
+    aspect-ratio: 1240 / 300;
+}
+
+.featured-slide {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #1b2539, #402e51);
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.featured-carousel.is-ready .featured-slide.is-moving {
+    transition: transform 450ms ease, opacity 450ms ease;
+}
+
+/* Side previews only appear once the slider stylesheet and script are active. */
+.featured-carousel.is-ready .featured-slide.is-before,
+.featured-carousel.is-ready .featured-slide.is-after {
+    display: block;
+}
+
+.featured-slide.is-before {
+    opacity: .65;
+    transform: translateX(calc(-100% - var(--slide-gap)));
+}
+
+.featured-slide.is-after {
+    opacity: .65;
+    transform: translateX(calc(100% + var(--slide-gap)));
+}
+
+.featured-slide.is-current {
+    z-index: 1;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.featured-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.featured-arrow {
+    position: absolute;
+    z-index: 2;
+    color: #fff;
+    background: #101626e8;
+}
+
+.featured-arrow {
+    top: 50%;
+    width: 42px;
+    height: 42px;
+    transform: translateY(-50%);
+    border: 1px solid #ffffff70;
+    border-radius: 50%;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.featured-prev { left: clamp(4px, 2vw, 26px); }
+.featured-next { right: clamp(4px, 2vw, 26px); }
+
+.featured-controls button:focus-visible {
+    outline: 2px solid #ffd0a2;
+    outline-offset: 2px;
+}
