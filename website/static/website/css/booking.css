@@ -59,3 +59,57 @@
 
 .booking-dates span, .show-options span { font-size: 13px; }
 .booking-back, .movie-back-link { display: inline-block; margin-top: 18px; text-decoration: underline; }
+
+.seat-picker fieldset { border: 0; min-width: 0; }
+.seat-picker legend { font-weight: 600; }
+.cinema-screen {
+    width: min(90%, 420px);
+    margin: 24px auto 18px;
+    padding: 5px;
+    border-top: 3px solid #7758a6;
+    border-radius: 50% 50% 0 0;
+    letter-spacing: .16em;
+    text-align: center;
+    font-size: 11px;
+}
+
+.seat-map { max-width: 420px; margin: auto; }
+.seat-row {
+    display: grid;
+    grid-template-columns: 18px repeat(8, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(3px, 1vw, 8px);
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.seat { position: relative; min-width: 0; }
+.seat input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.seat input:disabled { cursor: default; }
+.seat span {
+    display: grid;
+    min-height: 30px;
+    place-items: center;
+    border: 1px solid #8c78ac;
+    border-radius: 8px 8px 4px 4px;
+    color: #44315f;
+    font-size: 13px;
+}
+
+.seat input:focus-visible + span { outline: 2px solid #483067; outline-offset: 2px; }
+.seat input:checked + span { background: #52377c; color: #fff; }
+.seat input[data-booked] + span { background: #e6e3eb; border-color: #ccc7d5; color: #5e5968; }
+.seat input:disabled:not([data-booked]) + span { opacity: .55; }
+
+.seat-key { justify-content: center; margin: 18px 0; font-size: 13px; }
+.seat-key li::before {
+    content: "";
+    display: inline-block;
+    width: .8em;
+    height: .8em;
+    margin-right: 5px;
+    border: 1px solid #8c78ac;
+    border-radius: 3px;
+}
+.seat-key li:nth-child(2)::before { background: #52377c; }
+.seat-key li:nth-child(3)::before { background: #e6e3eb; }
