@@ -13,8 +13,24 @@ from .models import Movie, Event
 
 # ---------------- HOME PAGE ----------------
 
+PROMOTION_BANNERS = (
+    {
+        'title': 'Sirra Era Live in Concert featuring Guru Randhawa',
+        'image': 'website/images/promotions/sirra-era.jpeg',
+    },
+    {
+        'title': 'Johnnie & Co. Music Festival featuring Charlie Puth and Ellie Goulding',
+        'image': 'website/images/promotions/johnnie-and-co.jpeg',
+    },
+    {
+        'title': 'Journeying Across the Himalayas',
+        'image': 'website/images/promotions/journeying-across-the-himalayas.jpeg',
+    },
+)
+
+
 def home(request):
-    movies = Movie.objects.all().order_by('-release_date')[:8]
+    movies = list(Movie.objects.order_by('-release_date', 'pk')[:8])
 
     premieres = Movie.objects.all().order_by('-release_date')[:5]
 
@@ -30,6 +46,7 @@ def home(request):
     ).order_by('event_date')[:5]
 
     context = {
+        'featured_slides': PROMOTION_BANNERS,
         'movies': movies,
         'premieres': premieres,
         'events': events,
