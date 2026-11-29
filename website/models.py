@@ -35,3 +35,18 @@ class Event(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Showtime(models.Model):
+    movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="showtimes")
+    cinema = models.CharField(max_length=100)
+    starts_at = models.DateTimeField(db_index=True)
+    price = models.PositiveIntegerField(help_text="Ticket price in rupees.")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["movie", "cinema", "starts_at"], name="unique_movie_showtime"),
+        ]
+
+    def __str__(self):
+        return f"{self.movie} · {self.cinema} · {self.starts_at:%d %b %Y %H:%M}"
