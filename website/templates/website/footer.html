@@ -1,0 +1,88 @@
+{% load static %}
+<footer class="site-footer" id="site-footer">
+    <nav class="footer-directory" aria-label="Footer directory">
+        {% for category, links in city_sections %}
+            <section>
+                <h2>{{ category }} in top cities</h2>
+                <ul class="footer-directory-links">
+                    {% for city, url in links %}
+                        <li><a href="{{ url }}">{{ category }} in {{ city }}</a></li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endfor %}
+
+        <section>
+            <h2>Movies now showing</h2>
+            <ul class="footer-directory-links">
+                {% for movie in footer_movies %}
+                    <li><a href="{% url 'movie_detail' movie.pk %}">{{ movie.title }}</a></li>
+                {% empty %}
+                    <li><a href="{% url 'movies' %}">Browse the movie catalog</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section>
+            <h2>Countries</h2>
+            <ul class="footer-directory-links">
+                <li><a href="https://id.bookmyshow.com/">Indonesia</a></li>
+                <li><a href="https://sg.bookmyshow.com/">Singapore</a></li>
+                <li><a href="https://lk.bookmyshow.com/">Sri Lanka</a></li>
+                <li><a href="https://wi.bookmyshow.com/">West Indies</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Help</h2>
+            <ul class="footer-directory-links">
+                <li><a href="{% url 'about' %}">About This Project</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Sign In</a></li>
+                    <li><a href="{% url 'signup' %}">Sign Up</a></li>
+                {% endif %}
+                <li><a href="https://in.bookmyshow.com/contactus">Contact Us</a></li>
+                <li><a href="https://in.bookmyshow.com/careers/">Careers</a></li>
+                <li><a href="https://in.bookmyshow.com/press-release">Press Releases</a></li>
+                <li><a href="https://in.bookmyshow.com/press-coverage">Press Coverage</a></li>
+                <li><a href="https://support.bookmyshow.com/support/solutions">FAQs</a></li>
+                <li><a href="https://in.bookmyshow.com/terms-and-conditions">Terms and Conditions</a></li>
+                <li><a href="https://in.bookmyshow.com/privacy">Privacy Policy</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>BookMyShow exclusives</h2>
+            <ul class="footer-directory-links">
+                <li><a href="https://lollaindia.com/">Lollapalooza India</a></li>
+                <li><a href="https://www.bookachange.org/">BookAChange</a></li>
+                <li><a href="https://in.bookmyshow.com/voucher">Corporate Vouchers</a></li>
+                <li><a href="https://in.bookmyshow.com/giftcards">Gift Cards</a></li>
+                <li><a href="https://in.bookmyshow.com/list-your-show">List My Show</a></li>
+                <li><a href="https://in.bookmyshow.com/offers">Offers</a></li>
+                <li><a href="https://in.bookmyshow.com/explore/c/stream">Stream</a></li>
+                <li><a href="https://in.bookmyshow.com/explore/upcoming-movie-trailers">Trailers</a></li>
+            </ul>
+        </section>
+    </nav>
+
+    <div class="footer-signoff">
+        <div class="footer-wordmark">
+            <a href="{% url 'home' %}" aria-label="Back to the project homepage">
+                <img src="{% static 'website/images/bookmyshow-logo.svg' %}" alt="BookMyShow" width="115" height="34">
+            </a>
+        </div>
+        <nav class="footer-social" aria-label="BookMyShow social media">
+            <a href="https://www.facebook.com/BookMyShowIN/" aria-label="BookMyShow on Facebook">f</a>
+            <a href="https://x.com/bookmyshow" aria-label="BookMyShow on X">𝕏</a>
+            <a href="https://www.instagram.com/bookmyshowin/" aria-label="BookMyShow on Instagram"><span class="footer-instagram" aria-hidden="true"></span></a>
+            <a href="https://www.youtube.com/user/BookMyShow" aria-label="BookMyShow on YouTube"><span class="footer-youtube" aria-hidden="true">▶</span></a>
+            <a href="https://www.pinterest.com/bookmyshow/" aria-label="BookMyShow on Pinterest"><i aria-hidden="true">p</i></a>
+            <a href="https://www.linkedin.com/company/bookmyshow/" aria-label="BookMyShow on LinkedIn">in</a>
+        </nav>
+        <p class="footer-credit">© {% now "Y" %} CineBook Student Project.<br>
+            An independent academic project inspired by BookMyShow.</p>
+    </div>
+</footer>
