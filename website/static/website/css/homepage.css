@@ -83,3 +83,31 @@
     outline: 2px solid #ffd0a2;
     outline-offset: 2px;
 }
+
+@media (max-width: 600px) {
+    .featured-carousel {
+        padding: 10px 0;
+    }
+
+    .featured-stage {
+        width: calc(100% - 24px);
+    }
+
+    .featured-slide {
+        border-radius: 9px;
+    }
+
+    .featured-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    .featured-prev { left: 12px; }
+    .featured-next { right: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .featured-carousel.is-ready .featured-slide.is-moving {
+        transition: none;
+    }
+}
