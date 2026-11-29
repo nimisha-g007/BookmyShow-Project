@@ -1,0 +1,35 @@
+{% extends "website/booking/base.html" %}
+{% block title %}Showtimes for {{ movie.title }} | CineBook{% endblock %}
+{% block booking_content %}
+<h1>{{ movie.title }}</h1>
+<p class="booking-meta">{{ movie.language }} · {{ movie.genre }} · {{ movie.duration }} min</p>
+<h2>Choose a showtime</h2>
+{% if dates %}
+    <nav class="booking-dates" aria-label="Show dates">
+        {% for day in dates %}
+            <a href="?date={{ day|date:'Y-m-d' }}" {% if day == selected_date %}aria-current="date"{% endif %}>
+                <span>{{ day|date:"D" }}</span><strong>{{ day|date:"j M" }}</strong>
+            </a>
+        {% endfor %}
+    </nav>
+    <div class="cinema-list">
+        {% for cinema, shows in cinemas %}
+            <section class="booking-panel">
+                <h3>{{ cinema }}</h3>
+                <ul class="show-options">
+                    {% for show in shows %}
+                        <li>
+                            <a href="{% url 'booking_seats' show.pk %}">
+                                <strong>{{ show.starts_at|date:"g:i A" }}</strong><span>₹{{ show.price }} / seat</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="booking-panel">There are no upcoming showtimes for this movie.</p>
+{% endif %}
+<a class="booking-back" href="{% url 'movie_detail' movie.pk %}">← Movie details</a>
+{% endblock %}
