@@ -1,0 +1,40 @@
+{% extends "website/booking/base.html" %}
+{% load static %}
+{% block title %}Choose seats for {{ show.movie.title }} | CineBook{% endblock %}
+{% block booking_content %}
+<h1>Choose your seats</h1>
+<p class="booking-meta">{{ show.movie.title }} · {{ show.cinema }} · {{ show.starts_at|date:"D, j M · g:i A" }}</p>
+<form method="post" class="booking-panel seat-picker" data-seat-picker data-price="{{ show.price }}" data-limit="{{ limit }}">
+    {% csrf_token %}
+    <input type="hidden" name="step" value="review">
+    {% if error %}<p class="booking-error" role="alert">{{ error }}</p>{% endif %}
+    <fieldset>
+        <legend>Choose up to {{ limit }} seats at ₹{{ show.price }} each</legend>
+        <p class="cinema-screen">SCREEN</p>
+        <div class="seat-map">
+            {% for row, seats in rows %}
+                <div class="seat-row" role="group" aria-label="Row {{ row }}">
+                    <span aria-hidden="true">{{ row }}</span>
+                    {% for seat in seats %}
+                        <label class="seat">
+                            <input type="checkbox" name="seats" value="{{ seat.label }}"
+                                   aria-label="Seat {{ seat.label }}{% if seat.booked %}, booked{% endif %}"
+                                   {% if seat.booked %}disabled data-booked{% elif seat.selected %}checked{% endif %}>
+                            <span aria-hidden="true">{{ seat.label|slice:"1:" }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+        <ul class="seat-key" aria-label="Seat status">
+            <li>Available</li><li>Selected</li><li>Booked</li>
+        </ul>
+    </fieldset>
+    <div class="booking-actions">
+        <output data-seat-total aria-live="polite"></output>
+        <button class="booking-button" type="submit">Review booking</button>
+    </div>
+</form>
+<a class="booking-back" href="{% url 'movie_showtimes' show.movie_id %}?date={{ show.starts_at|date:'Y-m-d' }}">← Change showtime</a>
+<script defer src="{% static 'website/js/booking-seats.js' %}"></script>
+{% endblock %}
