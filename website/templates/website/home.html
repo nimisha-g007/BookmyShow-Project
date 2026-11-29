@@ -1,73 +1,78 @@
 
 
 {% extends 'website/base.html' %}
+{% load static %}
 {% block title %}Home | BookMyShow
+{% endblock %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{% static 'website/css/homepage.css' %}?v=2">
 {% endblock %}
 {% block content %}
 
-<!-- 1. MAIN PROMOTIONAL BANNER -->
-<section class="home-banner-wrap">
-    <div class="home-banner">
-        <div class="banner-copy">
-            <span class="banner-kicker">CINEBOOK PRESENTS</span>
-            <h1>Big stories.<br>Unforgettable experiences.</h1>
-            <p>Book your next movie night, live show or premiere.</p>
-            <div class="banner-actions">
-                <a class="banner-button" href="{% url 'movies' %}">Explore Movies</a>
-                <a class="banner-link" href="{% url 'events' %}">Discover Events →</a>
-            </div>
-        </div>
-
-        <div class="banner-visual" aria-hidden="true">
-            <div class="banner-ticket ticket-one">
-                <span>NOW SHOWING</span>
-                <strong>THE<br>MAGIC<br>OF CINEMA</strong>
-            </div>
-            <div class="banner-ticket ticket-two">
-                <span>LIVE</span>
-                <strong>YOUR<br>NEXT<br>EXPERIENCE</strong>
-            </div>
-            <div class="banner-spark">✦</div>
-        </div>
+{% if featured_slides %}
+<section class="featured-carousel" data-carousel aria-label="Featured promotions" aria-roledescription="carousel">
+    <div class="featured-stage">
+        {% for slide in featured_slides %}
+            <article class="featured-slide{% if forloop.first %} is-current{% endif %}" data-slide
+                     role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of {{ featured_slides|length }}"
+                     {% if not forloop.first %}hidden inert aria-hidden="true"{% endif %}>
+                <img src="{% static slide.image %}" alt="{{ slide.title }}" width="1240" height="300"
+                     {% if forloop.first %}fetchpriority="high"{% endif %}>
+            </article>
+        {% endfor %}
     </div>
+    {% if featured_slides|length > 1 %}
+        <div class="featured-controls" data-controls hidden>
+            <button type="button" class="featured-arrow featured-prev" data-prev aria-label="Previous banner">‹</button>
+            <button type="button" class="featured-arrow featured-next" data-next aria-label="Next banner">›</button>
+        </div>
+        <script src="{% static 'website/js/banner-slider.js' %}?v=4" defer></script>
+    {% endif %}
 </section>
+{% endif %}
 
 
 <!-- 2. RECOMMENDED MOVIES -->
-<section class="section home-section">
+<section class="home-recommendations" aria-labelledby="recommendations-heading" data-movie-shelf>
     <div class="section-heading">
-        <div>
-            <p class="eyebrow pink">NOW SHOWING</p>
-            <h2>Recommended Movies</h2>
-        </div>
-        <a class="see-all" href="{% url 'movies' %}">See all ›</a>
+        <h2 id="recommendations-heading">Recommended Movies</h2>
+        <a class="see-all" href="{% url 'movies' %}">See all <span aria-hidden="true">›</span></a>
     </div>
 
-    <div class="card-grid movie-grid">
-        {% for movie in movies %}
-        <a class="movie-card" href="{% url 'movie_detail' movie.id %}">
-            <div class="poster">
-                {% if movie.poster_url %}
-                    <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster" loading="lazy">
-                {% else %}
-                    <div class="poster-fallback">{{ movie.title }}</div>
-                {% endif %}
-                <span class="rating">★ {{ movie.rating }}/10</span>
+    <div class="movie-shelf">
+        <div class="movie-shelf-track" id="recommended-movies" data-movie-track>
+            {% for movie in movies %}
+            <a class="movie-card" href="{% url 'movie_detail' movie.id %}">
+                <div class="poster">
+                    {% if movie.poster_src %}
+                        <img src="{{ movie.poster_src }}" alt="" loading="lazy">
+                    {% else %}
+                        <div class="poster-fallback" aria-hidden="true">{{ movie.title }}</div>
+                    {% endif %}
+                    {% if movie.rating %}
+                        <span class="rating"><span aria-hidden="true">★</span> {{ movie.rating }}/10</span>
+                    {% endif %}
+                </div>
+                <h3>{{ movie.title }}</h3>
+                <p>{{ movie.genre }} · {{ movie.language }}</p>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                No movies have been added yet. Add movies from Django Admin.
             </div>
-            <h3>{{ movie.title }}</h3>
-            <p>{{ movie.genre }} · {{ movie.language }}</p>
-        </a>
-        {% empty %}
-        <div class="empty-state">
-            No movies have been added yet. Add movies from Django Admin.
+            {% endfor %}
         </div>
-        {% endfor %}
+        <button type="button" class="movie-shelf-arrow movie-shelf-prev" data-movie-prev hidden
+                aria-label="Show previous movies" aria-controls="recommended-movies">‹</button>
+        <button type="button" class="movie-shelf-arrow movie-shelf-next" data-movie-next hidden
+                aria-label="Show more movies" aria-controls="recommended-movies">›</button>
     </div>
+    <script defer src="{% static 'website/js/movie-shelf.js' %}"></script>
 </section>
 
 
 <!-- 3. STREAM BANNER -->
-<section class="stream-banner">
+<section class="stream-banner home-stream-banner">
     <div class="stream-logo">
         <span class="mini-logo">book<span>my</span>show</span>
         <strong>STREAM</strong>
@@ -150,8 +155,8 @@
             {% for movie in premieres %}
             <a class="premiere-card" href="{% url 'movie_detail' movie.id %}">
                 <div class="premiere-poster">
-                    {% if movie.poster_url %}
-                        <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster" loading="lazy">
+                    {% if movie.poster_src %}
+                        <img src="{{ movie.poster_src }}" alt="{{ movie.title }} poster" loading="lazy">
                     {% else %}
                         <div class="poster-fallback">{{ movie.title }}</div>
                     {% endif %}
