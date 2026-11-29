@@ -1,5 +1,15 @@
 # BookMyShow – Movie and Events Website
 
+## Team Members
+
+| Name | Enrollment ID | Section |
+| --- | --- | --- |
+| Sourabh Pal | 2502140102 | BTech CSDS |
+| Nimisha Goyal | 2502140050 | BTech CSDS |
+| Rudraksh Karmakar | 2502140060 | BTech CSDS |
+| Harshit Raut | 2502140026 | BTech CSDS |
+| Kritika Rawat | 2502140034 | BTech CSDS |
+
 ## 1. Project Title
 
 **BookMyShow – Django Movie and Events Website**
