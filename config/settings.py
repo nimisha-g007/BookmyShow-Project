@@ -1,7 +1,12 @@
+import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = "django-insecure-change-this-for-real-deployment"
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+if not SECRET_KEY.strip():
+    raise ImproperlyConfigured("Set the DJANGO_SECRET_KEY environment variable before running Django.")
 DEBUG = True
 ALLOWED_HOSTS = []
 

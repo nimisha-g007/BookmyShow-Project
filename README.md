@@ -173,6 +173,23 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+Generate and export a fresh local development key before running any Django
+commands. On macOS or Linux, run:
+
+```bash
+export DJANGO_SECRET_KEY="$(python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())')"
+```
+
+In Windows PowerShell, run:
+
+```powershell
+$env:DJANGO_SECRET_KEY = python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
+```
+
+The key is set for the current shell session. Run the setup command again when
+you open a new terminal. Keep the key out of Git. Local `.env` files are ignored,
+and Django reads the key from the shell environment.
+
 ### Step 6: Create the Database and Apply Migrations
 
 ```bash
