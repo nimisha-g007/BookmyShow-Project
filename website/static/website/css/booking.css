@@ -113,3 +113,32 @@
 }
 .seat-key li:nth-child(2)::before { background: #52377c; }
 .seat-key li:nth-child(3)::before { background: #e6e3eb; }
+
+.booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #dad6e4;
+}
+.booking-button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-weight: 700;
+}
+.booking-button:hover { background: #422962; }
+.booking-error { color: #a02543; margin-bottom: 12px; font-weight: 600; }
+.booking-ticket { margin-top: 20px; }
+.booking-ticket h2 { margin-top: 0; }
+.booking-ticket p { margin: 16px 0; }
+.booking-ticket dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 14px;
+}
+.booking-ticket dd { overflow-wrap: anywhere; }
+.booking-ticket dt, .booking-total { font-weight: 700; }
